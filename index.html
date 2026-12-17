@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6b3a">
+<title>SuluSU Clinic — Patient Record &amp; Appointment System</title>
+
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- AUTH -->
+<section id="authScreen" class="auth">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-logo">SuluSU</div>
+      <h1>Sulu State University</h1>
+      <p>SuluSU Clinic — Patient Record &amp; Appointment System</p>
+    </div>
+
+    <form id="loginForm" class="form" autocomplete="off">
+      <h2>Sign In</h2>
+      <label class="field"><span>Username</span>
+        <input type="text" id="loginUser" placeholder="admin" autocomplete="username" required>
+      </label>
+      <label class="field"><span>Password</span>
+        <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn primary block">Sign In</button>
+      <p class="muted center small">No account yet?
+        <a href="#" id="showRegister">Create a patient account</a>
+      </p>
+      <div class="demo-box">
+        <b>Demo accounts</b><br>
+        <code>admin / admin123</code> · <code>doctor / doctor123</code><br>
+        <code>nurse / nurse123</code> · <code>patient / patient123</code>
+        <div style="margin-top:8px">
+          <button type="button" class="link-btn" id="resetAppBtn">↻ Reset App Data</button>
+        </div>
+      </div>
+    </form>
+
+    <form id="registerForm" class="form hidden" autocomplete="off">
+      <h2>Patient Registration</h2>
+      <label class="field"><span>Full Name *</span>
+        <input type="text" id="regName" placeholder="Juan P. Dela Cruz" required>
+      </label>
+      <div class="grid2">
+        <label class="field"><span>Student ID *</span>
+          <input type="text" id="regStudentId" placeholder="2021-00123" required>
+        </label>
+        <label class="field"><span>Sex</span>
+          <select id="regSex"><option>Male</option><option>Female</option></select>
+        </label>
+      </div>
+      <div class="grid2">
+        <label class="field"><span>Date of Birth</span>
+          <input type="date" id="regDob">
+        </label>
+        <label class="field"><span>Course / Program</span>
+          <input type="text" id="regCourse" placeholder="BSIT">
+        </label>
+      </div>
+      <label class="field"><span>Contact Number</span>
+        <input type="tel" id="regContact" placeholder="0917-000-0000">
+      </label>
+      <label class="field"><span>Email</span>
+        <input type="email" id="regEmail" placeholder="name@ssu.edu.ph">
+      </label>
+      <hr class="sep">
+      <label class="field"><span>Username *</span>
+        <input type="text" id="regUser" required autocomplete="username">
+      </label>
+      <label class="field"><span>Password *</span>
+        <input type="password" id="regPass" required minlength="4" autocomplete="new-password">
+      </label>
+      <button type="submit" class="btn primary block">Create Account</button>
+      <p class="muted center small">Already registered?
+        <a href="#" id="showLogin">Back to sign in</a>
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="appScreen" class="hidden">
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+    <div class="topbar-title">
+      <span id="pageTitle">Dashboard</span>
+      <small id="pageSub">SuluSU Clinic</small>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme">🌙</button>
+  </header>
+  <main id="main" class="main"></main>
+  <nav id="bottomNav" class="bottom-nav"></nav>
+</div>
+
+<aside id="drawer" class="drawer">
+  <div class="drawer-head">
+    <div class="avatar" id="drawerAvatar">--</div>
+    <div style="min-width:0">
+      <div class="drawer-name" id="drawerName">User</div>
+      <div class="drawer-role" id="drawerRole">Role</div>
+    </div>
+  </div>
+  <nav id="drawerNav"></nav>
+  <button class="btn danger block" data-act="logout" type="button" style="margin-top:16px">Logout</button>
+  <p class="muted small center" style="margin-top:12px">SuluSU Clinic v1.0 · Local device storage</p>
+</aside>
+<div id="overlay" class="overlay"></div>
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <b id="modalTitle">Title</b>
+      <button class="icon-btn dark" data-act="modal-close" type="button">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<div id="printArea"></div>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/helpers.js"></script>
+  <script defer src="js/database.js"></script>
+  <script defer src="js/authentication.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/router.js"></script>
+  <script defer src="js/dashboard.js"></script>
+  <script defer src="js/patients.js"></script>
+  <script defer src="js/appointments.js"></script>
+  <script defer src="js/records.js"></script>
+  <script defer src="js/prescriptions.js"></script>
+  <script defer src="js/certificates.js"></script>
+  <script defer src="js/reports.js"></script>
+  <script defer src="js/announcements.js"></script>
+  <script defer src="js/users.js"></script>
+  <script defer src="js/profile.js"></script>
+  <script defer src="js/modals.js"></script>
+  <script defer src="js/events.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
